@@ -1,6 +1,6 @@
 {
   "name": "@buddygeo/mcp-server",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "mcpName": "com.buddygeo/mcp",
   "description": "Zero-dependency Model Context Protocol (MCP) server for BuddyGeo: Cascade AI messy-address repair, Natural Language Spatial Q&A, OSM geocoding, Valhalla routing/isochrones, PostGIS nearby places, and async batch jobs.",
   "license": "MIT",
@@ -46,10 +46,10 @@
   "author": "BuddyGeo <support@buddygeo.com> (https://www.buddygeo.com)",
   "homepage": "https://www.buddygeo.com/mcp",
   "bugs": {
-    "url": "https://github.com/ganeshkrishnan1/buddygeo-mcp/issues"
+    "url": "https://github.com/BuddyGeo/buddygeo-mcp/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/ganeshkrishnan1/buddygeo-mcp.git"
+    "url": "https://github.com/BuddyGeo/buddygeo-mcp.git"
   }
 }

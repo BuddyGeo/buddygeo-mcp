@@ -3,10 +3,10 @@
   "name": "com.buddygeo/mcp",
   "title": "BuddyGeo Maps, Geocoding & AI Address Repair",
   "description": "Verified OSM geocoding, AI messy-address repair, Valhalla routes, isochrones & nearby places.",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "websiteUrl": "https://www.buddygeo.com/mcp",
   "repository": {
-    "url": "https://github.com/ganeshkrishnan1/buddygeo-mcp",
+    "url": "https://github.com/BuddyGeo/buddygeo-mcp",
     "source": "github"
   },
   "remotes": [
@@ -19,7 +19,7 @@
     {
       "registryType": "npm",
       "identifier": "@buddygeo/mcp-server",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
