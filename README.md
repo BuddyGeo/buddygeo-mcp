@@ -123,6 +123,17 @@ Or double-click the packaged Claude Desktop extension bundle: [`buddygeo-mcp.mcp
 
 ---
 
+## Try & Inspect on Glama
+
+[![BuddyGeo MCP server](https://glama.ai/mcp/servers/ganeshkrishnan1/buddygeo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ganeshkrishnan1/buddygeo-mcp)
+
+View the [BuddyGeo MCP Server listing on Glama](https://glama.ai/mcp/servers/ganeshkrishnan1/buddygeo-mcp) to:
+
+- browse all 11 geospatial & AI tools and check the server's quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+---
+
 ## Links & License
 
 - **Overview:** [https://www.buddygeo.com/mcp](https://www.buddygeo.com/mcp)
