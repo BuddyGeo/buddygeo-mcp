@@ -1,6 +1,6 @@
 {
   "name": "@buddygeo/mcp-server",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "mcpName": "com.buddygeo/mcp",
   "description": "Zero-dependency Model Context Protocol (MCP) server for BuddyGeo: Cascade AI messy-address repair, Natural Language Spatial Q&A, OSM geocoding, Valhalla routing/isochrones, PostGIS nearby places, and async batch jobs.",
   "license": "MIT",
@@ -14,7 +14,8 @@
     "LICENSE",
     "server.json",
     "manifest.json",
-    "smithery.yaml"
+    "smithery.yaml",
+    "glama.json"
   ],
   "publishConfig": {
     "access": "public"

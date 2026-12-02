@@ -1,0 +1,24 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "ganeshkrishnan1"
+  ],
+  "environmentVariables": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "BUDDYGEO_API_KEY": {
+          "type": "string",
+          "description": "BuddyGeo workspace API key from https://www.buddygeo.com/dashboard/keys (2,500 free monthly credits, no credit card required)."
+        },
+        "BUDDYGEO_API_URL": {
+          "type": "string",
+          "description": "Optional custom BuddyGeo API gateway base URL (defaults to https://www.buddygeo.com)."
+        }
+      },
+      "required": [
+        "BUDDYGEO_API_KEY"
+      ]
+    }
+  }
+}

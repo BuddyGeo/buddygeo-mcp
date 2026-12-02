@@ -17,7 +17,7 @@ import readline from 'node:readline';
 
 const SERVER_INFO = {
   name: '@buddygeo/mcp-server',
-  version: '1.3.0',
+  version: '1.3.1',
 };
 
 const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
@@ -38,8 +38,16 @@ function getApiKey() {
 const TOOLS = [
   {
     name: 'buddygeo_clean_geocode',
+    title: 'Clean & Geocode Messy Address',
     description:
       'Repair and deterministically geocode messy real-world addresses containing delivery notes, recipient names, buzzer codes, phone numbers, typos, or landmark cues. Returns verified WGS84 coordinates plus structured extracted delivery notes.',
+    annotations: {
+      title: 'Clean & Geocode Messy Address',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -67,8 +75,16 @@ const TOOLS = [
   },
   {
     name: 'buddygeo_ask',
+    title: 'Ask Spatial Question',
     description:
       'Ask a plain-English spatial question across addresses, coordinates, drive-time zones, routes, nearby places, inline points, or a geocoded batch job. Returns a verified answer with citations, tool trace, and RFC 7946 GeoJSON.',
+    annotations: {
+      title: 'Ask Spatial Question',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -110,8 +126,16 @@ const TOOLS = [
   },
   {
     name: 'buddygeo_geocode',
+    title: 'Forward Geocode Address',
     description:
       'Forward geocode an address or place name into WGS84 latitude/longitude coordinates and structured address components using BuddyGeo.',
+    annotations: {
+      title: 'Forward Geocode Address',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -144,8 +168,16 @@ const TOOLS = [
   },
   {
     name: 'buddygeo_reverse',
+    title: 'Reverse Geocode Coordinates',
     description:
       'Reverse geocode a WGS84 latitude and longitude coordinate pair into the nearest structured street address or place using BuddyGeo.',
+    annotations: {
+      title: 'Reverse Geocode Coordinates',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -176,8 +208,16 @@ const TOOLS = [
   },
   {
     name: 'buddygeo_route',
+    title: 'Calculate Road Route',
     description:
       'Calculate a road, bike, or pedestrian route with distance, travel duration, turn-by-turn maneuvers, and GeoJSON LineString geometry via Valhalla.',
+    annotations: {
+      title: 'Calculate Road Route',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -202,8 +242,16 @@ const TOOLS = [
   },
   {
     name: 'buddygeo_isochrone',
+    title: 'Compute Travel-Time Isochrone',
     description:
       'Compute drive, cycle, or walk travel-time polygons (GeoJSON isochrones) around a coordinate via Valhalla.',
+    annotations: {
+      title: 'Compute Travel-Time Isochrone',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -228,8 +276,16 @@ const TOOLS = [
   },
   {
     name: 'buddygeo_matrix',
+    title: 'Compute Travel-Time Matrix',
     description:
       'Compute a travel-time and road-distance matrix between source coordinates and target coordinates (up to 25x25) via Valhalla.',
+    annotations: {
+      title: 'Compute Travel-Time Matrix',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -260,8 +316,16 @@ const TOOLS = [
   },
   {
     name: 'buddygeo_nearby_places',
+    title: 'Find Nearby Places',
     description:
       'Find nearby OpenStreetMap places and POIs around a WGS84 coordinate within a meter radius using PostGIS.',
+    annotations: {
+      title: 'Find Nearby Places',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -289,8 +353,16 @@ const TOOLS = [
   },
   {
     name: 'buddygeo_batch_submit',
+    title: 'Submit Async Batch Geocode Job',
     description:
       'Submit an asynchronous batch geocoding job (forward addresses or reverse lat/lon rows) with optional Cascade AI messy-address repair. Unmatched or invalid rows cost 0 credits.',
+    annotations: {
+      title: 'Submit Async Batch Geocode Job',
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -327,8 +399,16 @@ const TOOLS = [
   },
   {
     name: 'buddygeo_batch_status',
+    title: 'Check Batch Job Status',
     description:
       'Check status, counts, and credit usage of a previously submitted BuddyGeo batch job.',
+    annotations: {
+      title: 'Check Batch Job Status',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -342,8 +422,16 @@ const TOOLS = [
   },
   {
     name: 'buddygeo_usage',
+    title: 'Check Workspace Credit Usage',
     description:
       'Return the active BuddyGeo workspace plan, monthly credit allowance, AI actions allowance, credits used, available balance, and per-second rate limit.',
+    annotations: {
+      title: 'Check Workspace Credit Usage',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {},
