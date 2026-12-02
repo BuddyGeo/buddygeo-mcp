@@ -17,7 +17,7 @@ import readline from 'node:readline';
 
 const SERVER_INFO = {
   name: '@buddygeo/mcp-server',
-  version: '1.3.2',
+  version: '1.3.3',
 };
 
 const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];

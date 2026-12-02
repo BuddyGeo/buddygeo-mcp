@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "buddygeo-mcp",
   "display_name": "BuddyGeo Maps & Address Repair",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Give Claude Desktop 11 verified OpenStreetMap, PostGIS, and Valhalla geospatial tools — clean messy delivery addresses, compute real driving times & isochrones, and answer spatial questions.",
   "long_description": "BuddyGeo equips Claude Desktop with deterministic OpenStreetMap geocoding, Cascade AI messy-address repair (stripping buzzers, unit notes, and typos while preserving delivery instructions), Natural Language Spatial Q&A, Valhalla road routes & drive-time polygons, travel matrices, PostGIS nearby places, and async batch jobs. Includes 2,500 free monthly credits and 250 AI actions with a hard monthly cap by default.",
   "author": {
