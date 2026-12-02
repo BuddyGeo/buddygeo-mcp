@@ -1,0 +1,114 @@
+{
+  "manifest_version": "0.3",
+  "name": "buddygeo-mcp",
+  "display_name": "BuddyGeo Maps & Address Repair",
+  "version": "1.3.0",
+  "description": "Give Claude Desktop 11 verified OpenStreetMap, PostGIS, and Valhalla geospatial tools — clean messy delivery addresses, compute real driving times & isochrones, and answer spatial questions.",
+  "long_description": "BuddyGeo equips Claude Desktop with deterministic OpenStreetMap geocoding, Cascade AI messy-address repair (stripping buzzers, unit notes, and typos while preserving delivery instructions), Natural Language Spatial Q&A, Valhalla road routes & drive-time polygons, travel matrices, PostGIS nearby places, and async batch jobs. Includes 2,500 free monthly credits and 250 AI actions with a hard monthly cap by default.",
+  "author": {
+    "name": "BuddyGeo",
+    "email": "support@buddygeo.com",
+    "url": "https://www.buddygeo.com/mcp"
+  },
+  "homepage": "https://www.buddygeo.com/mcp",
+  "documentation": "https://www.buddygeo.com/mcp/setup",
+  "support": "https://www.buddygeo.com/support",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ganeshkrishnan1/buddygeo-mcp"
+  },
+  "license": "MIT",
+  "keywords": [
+    "maps",
+    "geocoding",
+    "openstreetmap",
+    "address-cleaning",
+    "routing",
+    "isochrones",
+    "gis",
+    "spatial"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "bin/buddygeo-mcp.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/buddygeo-mcp.mjs"
+      ],
+      "env": {
+        "BUDDYGEO_API_KEY": "${user_config.buddygeo_api_key}",
+        "BUDDYGEO_API_URL": "${user_config.buddygeo_api_url}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "buddygeo_clean_geocode",
+      "description": "Clean messy delivery addresses, fix typos, extract unit/buzzer notes, and verify against OpenStreetMap."
+    },
+    {
+      "name": "buddygeo_ask",
+      "description": "Answer plain-English spatial questions over addresses, routes, drive-time zones, inline points, or batch jobs."
+    },
+    {
+      "name": "buddygeo_geocode",
+      "description": "Convert an address or place name into verified WGS84 coordinates."
+    },
+    {
+      "name": "buddygeo_reverse",
+      "description": "Convert latitude and longitude coordinates into the nearest structured street address."
+    },
+    {
+      "name": "buddygeo_route",
+      "description": "Compute real road, cycle, or walk route distance, ETA, maneuvers, and GeoJSON."
+    },
+    {
+      "name": "buddygeo_isochrone",
+      "description": "Compute real drive, cycle, or walk travel-time polygons around any location."
+    },
+    {
+      "name": "buddygeo_matrix",
+      "description": "Compute travel-time and road-distance matrices between multiple origins and destinations."
+    },
+    {
+      "name": "buddygeo_nearby_places",
+      "description": "Find nearby OpenStreetMap places and POIs within a meter radius via PostGIS."
+    },
+    {
+      "name": "buddygeo_batch_submit",
+      "description": "Submit an async batch geocoding job with optional Cascade AI messy-address repair."
+    },
+    {
+      "name": "buddygeo_batch_status",
+      "description": "Poll async batch job progress, match counts, and credit usage."
+    },
+    {
+      "name": "buddygeo_usage",
+      "description": "Inspect remaining monthly credits, AI actions, prepaid packs, and overage cap status."
+    }
+  ],
+  "user_config": {
+    "buddygeo_api_key": {
+      "type": "string",
+      "title": "BuddyGeo API Key",
+      "description": "Workspace API key from https://www.buddygeo.com/dashboard/keys (2,500 free monthly credits, no credit card required). Tip: Claude.ai and Claude Desktop also support 1-click OAuth browser sign-in via https://www.buddygeo.com/v1/mcp without an API key.",
+      "required": true,
+      "sensitive": true
+    },
+    "buddygeo_api_url": {
+      "type": "string",
+      "title": "BuddyGeo API Base URL (Optional)",
+      "description": "Leave as default unless targeting a custom BuddyGeo endpoint.",
+      "default": "https://www.buddygeo.com",
+      "required": false,
+      "sensitive": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

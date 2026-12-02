@@ -1,0 +1,28 @@
+# Smithery configuration for @buddygeo/mcp-server
+# Note: BuddyGeo also offers a Hosted Streamable HTTP MCP endpoint with 1-click
+# OAuth 2.1 browser sign-in at https://www.buddygeo.com/v1/mcp
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - buddygeoApiKey
+    properties:
+      buddygeoApiKey:
+        type: string
+        title: BuddyGeo API Key
+        description: Workspace API key from https://www.buddygeo.com/dashboard/keys (2,500 free monthly credits + 250 AI actions, hard cap by default, no credit card required)
+      buddygeoApiUrl:
+        type: string
+        title: BuddyGeo API Base URL
+        default: https://www.buddygeo.com
+        description: Optional custom BuddyGeo API gateway URL
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', '@buddygeo/mcp-server'],
+      env: {
+        BUDDYGEO_API_KEY: config.buddygeoApiKey,
+        ...(config.buddygeoApiUrl ? { BUDDYGEO_API_URL: config.buddygeoApiUrl } : {})
+      }
+    })

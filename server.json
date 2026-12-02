@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.buddygeo/mcp",
+  "title": "BuddyGeo Maps, Geocoding & AI Address Repair",
+  "description": "11 verified OpenStreetMap, PostGIS, and Valhalla geospatial tools for AI assistants: Cascade AI messy-address repair, Natural Language Spatial Q&A, forward/reverse geocoding, routes, drive-time isochrones, travel matrices, nearby places, and async batch jobs.",
+  "version": "1.3.0",
+  "websiteUrl": "https://www.buddygeo.com/mcp",
+  "repository": {
+    "url": "https://github.com/ganeshkrishnan1/buddygeo-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.buddygeo.com/v1/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@buddygeo/mcp-server",
+      "version": "1.3.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BUDDYGEO_API_KEY",
+          "description": "BuddyGeo workspace API key from https://www.buddygeo.com/dashboard/keys (2,500 free monthly credits, no credit card required).",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "BUDDYGEO_API_URL",
+          "description": "Optional custom BuddyGeo API gateway base URL (defaults to https://www.buddygeo.com).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
